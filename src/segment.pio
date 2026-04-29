@@ -1,0 +1,16 @@
+.program segment
+
+.side_set 1
+
+; 7-segment display multiplexing program used by generated segment.pio.h
+; This file is expected by pico_generate_pio_header.
+
+.wrap_target
+pull block        side 0
+out y, 32         side 0
+set x, 3          side 1
+loop:
+out pins, 8       side 0
+out pindirs, 4    side 1
+jmp x-- loop      side 1
+.wrap
